@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#060913" />
+  <title>Sorteo Oficial • Torneo FIFA 2 vs 2</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,600;0,700;1,700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="stadium-bg" aria-hidden="true"></div>
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Barra Superior -->
+  <header class="topbar">
+    <div class="brand" id="secret-trigger-title" title="Torneo FIFA 2 vs 2">
+      <div class="trophy-badge" aria-hidden="true">🏆</div>
+      <div class="brand-text">
+        <span class="live-pill"><span class="live-dot"></span>SORTEO EN VIVO</span>
+        <h1>TORNEO FIFA <span class="accent">2 VS 2</span></h1>
+      </div>
+    </div>
+
+    <div class="topbar-actions">
+      <button id="btn-sound" class="btn btn-icon" type="button" aria-label="Activar o silenciar sonido" title="Sonido">
+        <span id="sound-icon">🔊</span>
+      </button>
+      <button id="btn-open-setup" class="btn btn-secondary" type="button">
+        <span>⚙️</span>
+        <span class="btn-label">Editar Jugadores y Equipos</span>
+      </button>
+      <button id="btn-reset" class="btn btn-danger-outline" type="button">
+        <span>↺</span>
+        <span class="btn-label">Reiniciar</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Banner de Anuncio Dinámico -->
+  <div id="announcement-bar" class="announcement-bar" role="status" aria-live="polite">
+    <span class="announcement-tag" id="announcement-tag">LISTO PARA INICIAR</span>
+    <span class="announcement-msg" id="announcement-msg">Toca directamente una ruleta para comenzar el sorteo oficial.</span>
+  </div>
+
+  <!-- Escenario Principal -->
+  <main class="arena">
+    <!-- Ruleta 1: Jugadores -->
+    <section class="wheel-card" id="card-players">
+      <div class="wheel-header">
+        <h2>Ruleta de Jugadores</h2>
+        <span class="counter-pill" id="players-remaining-badge">8 disponibles</span>
+      </div>
+
+      <div class="wheel-stage">
+        <div class="wheel-pointer" aria-hidden="true"></div>
+        <div class="wheel-wrapper" id="players-wheel-wrapper" role="button" tabindex="0" aria-label="Girar ruleta de jugadores">
+          <canvas id="players-canvas" width="420" height="420"></canvas>
+          <div class="wheel-hub">
+            <span>GIRAR</span>
+          </div>
+        </div>
+      </div>
+
+      <button type="button" class="wheel-prompt active" id="players-prompt">
+        <span class="prompt-dot"></span>
+        <span id="players-prompt-text">Toca la ruleta • Pareja 1 (Jugador 1)</span>
+      </button>
+    </section>
+
+    <!-- Marcador Central: 2 Llaves / 4 Parejas -->
+    <section class="bracket-card" aria-label="Cuadro del Torneo 2 vs 2">
+      <div class="bracket-header">
+        <span class="bracket-kicker">FASE DE GRUPOS / LLAVES</span>
+        <h2>GRAN DUELO 2 VS 2</h2>
+      </div>
+
+      <div class="keys-container">
+        <!-- Llave 1 -->
+        <div class="key-group">
+          <div class="key-label">
+            <span>LLAVE 1</span>
+            <span class="vs-chip">PAREJA 1 VS PAREJA 2</span>
+          </div>
+          <div class="pairs-grid">
+            <article class="pair-box" id="pair-card-0">
+              <div class="pair-top">
+                <span class="pair-title">PAREJA 1</span>
+                <span class="pair-status" id="pair-status-0">Pendiente</span>
+              </div>
+              <div class="pair-players">
+                <div class="player-slot empty" id="slot-p-0-0">Jugador 1</div>
+                <div class="player-slot empty" id="slot-p-0-1">Jugador 2</div>
+              </div>
+              <div class="pair-team empty" id="slot-t-0">
+                <span class="team-icon">🛡️</span>
+                <span class="team-name">Sin equipo asignado</span>
+              </div>
+            </article>
+
+            <article class="pair-box" id="pair-card-1">
+              <div class="pair-top">
+                <span class="pair-title">PAREJA 2</span>
+                <span class="pair-status" id="pair-status-1">Pendiente</span>
+              </div>
+              <div class="pair-players">
+                <div class="player-slot empty" id="slot-p-1-0">Jugador 1</div>
+                <div class="player-slot empty" id="slot-p-1-1">Jugador 2</div>
+              </div>
+              <div class="pair-team empty" id="slot-t-1">
+                <span class="team-icon">🛡️</span>
+                <span class="team-name">Sin equipo asignado</span>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- Llave 2 -->
+        <div class="key-group">
+          <div class="key-label">
+            <span>LLAVE 2</span>
+            <span class="vs-chip">PAREJA 3 VS PAREJA 4</span>
+          </div>
+          <div class="pairs-grid">
+            <article class="pair-box" id="pair-card-2">
+              <div class="pair-top">
+                <span class="pair-title">PAREJA 3</span>
+                <span class="pair-status" id="pair-status-2">Pendiente</span>
+              </div>
+              <div class="pair-players">
+                <div class="player-slot empty" id="slot-p-2-0">Jugador 1</div>
+                <div class="player-slot empty" id="slot-p-2-1">Jugador 2</div>
+              </div>
+              <div class="pair-team empty" id="slot-t-2">
+                <span class="team-icon">🛡️</span>
+                <span class="team-name">Sin equipo asignado</span>
+              </div>
+            </article>
+
+            <article class="pair-box" id="pair-card-3">
+              <div class="pair-top">
+                <span class="pair-title">PAREJA 4</span>
+                <span class="pair-status" id="pair-status-3">Por descarte</span>
+              </div>
+              <div class="pair-players">
+                <div class="player-slot empty" id="slot-p-3-0">Jugador 1</div>
+                <div class="player-slot empty" id="slot-p-3-1">Jugador 2</div>
+              </div>
+              <div class="pair-team empty" id="slot-t-3">
+                <span class="team-icon">🛡️</span>
+                <span class="team-name">Sin equipo asignado</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ruleta 2: Equipos -->
+    <section class="wheel-card" id="card-teams">
+      <div class="wheel-header">
+        <h2>Ruleta de Clubes</h2>
+        <span class="counter-pill" id="teams-remaining-badge">8 clubes</span>
+      </div>
+
+      <div class="wheel-stage">
+        <div class="wheel-pointer pointer-cyan" aria-hidden="true"></div>
+        <div class="wheel-wrapper disabled" id="teams-wheel-wrapper" role="button" tabindex="0" aria-label="Girar ruleta de equipos">
+          <canvas id="teams-canvas" width="420" height="420"></canvas>
+          <div class="wheel-hub hub-cyan">
+            <span>CLUB</span>
+          </div>
+        </div>
+      </div>
+
+      <button type="button" class="wheel-prompt locked" id="teams-prompt">
+        <span class="prompt-dot"></span>
+        <span id="teams-prompt-text">Completa primero la Pareja 1</span>
+      </button>
+    </section>
+  </main>
+
+  <!-- Pie discreto con disparador oculto -->
+  <footer class="footer-bar">
+    <span>EA SPORTS FC / FIFA • MODO TORNEO 2V2</span>
+    <button type="button" id="secret-trigger-version" class="version-tag" aria-label="Versión del sistema">v1.3.0</button>
+  </footer>
+
+  <!-- MODAL 1: Configuración Pública de Jugadores y Equipos -->
+  <div class="modal-backdrop" id="modal-setup" aria-hidden="true">
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="setup-modal-title">
+      <div class="modal-header">
+        <h3 id="setup-modal-title">⚙️ Participantes y Clubes</h3>
+        <button type="button" class="btn-close" data-close-modal="modal-setup" aria-label="Cerrar">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="setup-section">
+          <div class="section-head">
+            <h4>1. Los 8 Jugadores del Torneo</h4>
+            <span class="hint-text">Edita los nombres antes de iniciar</span>
+          </div>
+          <div class="players-input-grid" id="players-editor-grid"></div>
+        </div>
+
+        <div class="setup-section">
+          <div class="section-head">
+            <h4>2. Equipos en el Bombo (Mínimo 4)</h4>
+            <div class="presets-row">
+              <button type="button" class="chip-btn" data-preset="elite">Top Europa</button>
+              <button type="button" class="chip-btn" data-preset="nations">Selecciones</button>
+              <button type="button" class="chip-btn" data-preset="troll">Humildes / Trolleo</button>
+              <button type="button" class="chip-btn" data-preset="mixed">Mezcla Élite + Trolleo</button>
+            </div>
+          </div>
+
+          <div class="add-team-row">
+            <input type="text" id="new-team-input" placeholder="Añadir nuevo equipo (ej. Atlético Nacional)" maxlength="32" />
+            <button type="button" id="btn-add-team" class="btn btn-primary">Añadir</button>
+          </div>
+
+          <div class="teams-editor-list" id="teams-editor-list"></div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-close-modal="modal-setup">Cancelar</button>
+        <button type="button" id="btn-save-setup" class="btn btn-primary">Guardar y Aplicar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: Panel Secreto (Modo Director) -->
+  <div class="modal-backdrop" id="modal-director" aria-hidden="true">
+    <div class="modal-dialog director-dialog" role="dialog" aria-modal="true" aria-labelledby="director-modal-title">
+      <div class="modal-header director-header">
+        <div>
+          <span class="director-badge">CONTROL INTERNO</span>
+          <h3 id="director-modal-title">🎛️ Configuración Avanzada de Llaves</h3>
+        </div>
+        <button type="button" class="btn-close" data-close-modal="modal-director" aria-label="Cerrar">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <p class="director-info">
+          Define de forma independiente qué parejas o equipos quieres fijar. Escribe los nombres en <strong>cualquier orden</strong> (no distingue mayúsculas ni tildes). Lo que dejes vacío o en <em>Aleatorio</em> se sorteará al azar respetando tus reservas.
+        </p>
+
+        <datalist id="players-datalist"></datalist>
+
+        <div class="director-grid" id="director-pairs-container"></div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" id="btn-clear-director" class="btn btn-danger-outline">Dejar Todo Aleatorio</button>
+        <button type="button" id="btn-save-director" class="btn btn-primary">Aplicar Cambios</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
